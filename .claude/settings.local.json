@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('AmaravatiSWM.postman_collection.json','utf8'\\)\\); console.log\\('valid JSON'\\)\")"
+    ]
+  }
+}

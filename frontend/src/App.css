@@ -1,0 +1,1019 @@
+/* src/App.css */
+
+/* ==========================================
+   1. CORE STYLE SYSTEM BASE
+   ========================================== */
+:root {
+  --bg-primary: #020617;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1e293b;
+  --border-color: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  /* System Accent Palette */
+  --accent-blue: #38bdf8;
+  --accent-purple: #a855f7;
+  --accent-green: #10b981;
+  --accent-orange: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-teal: #14b8a6;
+  --accent-amber: #f43f5e;
+}
+
+/* ── LIGHT THEME overrides ── */
+.theme-light {
+  --bg-primary:    #f1f5f9;
+  --bg-secondary:  #ffffff;
+  --bg-tertiary:   #e2e8f0;
+  --border-color:  #cbd5e1;
+  --text-main:     #0f172a;
+  --text-muted:    #475569;
+  --accent-blue:   #0284c7;
+  --accent-green:  #059669;
+  --accent-orange: #d97706;
+  --accent-red:    #dc2626;
+  --accent-purple: #7c3aed;
+  --accent-teal:   #0d9488;
+}
+
+/* ── Layout & backgrounds ── */
+.theme-light,
+.theme-light body,
+.theme-light .app-layout,
+.theme-light .main-workspace,
+.theme-light .workspace-scroll-tunnel {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.theme-light .sidebar-panel {
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+}
+
+.theme-light .workspace-header-premium {
+  background-color: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+/* ── Nav links ── */
+.theme-light .nav-link { color: #475569; }
+.theme-light .nav-link.active { color: #0284c7; background-color: rgba(2,132,199,0.08); }
+.theme-light .nav-link:hover { background-color: rgba(0,0,0,0.05); color: #0f172a; }
+
+/* ── KPI cards ──
+   Text colour (including severity-tinted KPI values) is handled entirely by
+   KpiExpandableCard.jsx's own isDark-aware inline styles — do not force a
+   color here, it would override the red/amber/black severity tinting. */
+.theme-light .kpi-lightning-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07) !important;
+}
+.theme-light .kpi-lightning-card:hover {
+  border-color: #0284c7 !important;
+  box-shadow: 0 4px 20px rgba(2,132,199,0.15) !important;
+}
+
+/* ── Fleet macro KPI cards ── */
+.theme-light .fleet-kpi-card {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+.theme-light .fleet-kpi-card .kpi-label { color: #64748b !important; }
+.theme-light .fleet-kpi-card .kpi-value { color: #0f172a !important; }
+.theme-light .fleet-kpi-card:hover {
+  border-color: #94a3b8 !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+}
+
+/* ── Telemetry / section cards ── */
+.theme-light .telemetry-card,
+.theme-light .driver-telemetry-sidebar-deck,
+.theme-light .sus-card,
+.theme-light .fallback-tab-card {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.theme-light .telemetry-card-header,
+.theme-light .sidebar-deck-header { border-bottom-color: #e2e8f0 !important; }
+.theme-light .telemetry-card-header h3,
+.theme-light .sidebar-deck-header h2 { color: #0f172a !important; }
+
+/* ── Live API banner ── */
+.theme-light .live-api-hub-banner {
+  background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border-color: #cbd5e1 !important;
+}
+.theme-light .api-hub-title h4 { color: #1e293b !important; }
+.theme-light .api-stream-node span { color: #64748b !important; }
+.theme-light .api-stream-node strong { color: #0284c7 !important; }
+
+/* ── AI Advisory card ── */
+.theme-light .ai-advisory-premium-card {
+  background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border-color: #cbd5e1 !important;
+}
+.theme-light .ai-log-node {
+  background: rgba(0,0,0,0.02) !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+.theme-light .ai-log-node p { color: #1e293b !important; }
+
+/* ── Toast cards ── */
+.theme-light .toast-popup-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+.theme-light .toast-message-text { color: #1e293b !important; }
+
+/* ── Driver cards ── */
+.theme-light .driver-interactive-card { border-bottom-color: #e2e8f0 !important; }
+.theme-light .driver-interactive-card:hover { background-color: rgba(0,0,0,0.02) !important; }
+.theme-light .driver-meta-profile h4 { color: #0f172a !important; }
+
+/* ── Sensor pills ── */
+.theme-light .sensor-pill {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+/* ── p-row separators ── */
+.theme-light .p-row {
+  border-bottom-color: rgba(0,0,0,0.05) !important;
+  color: #0f172a !important;
+}
+.theme-light .p-row span { color: #64748b !important; }
+
+/* ── Scrollbar ── */
+.theme-light ::-webkit-scrollbar-track { background: #f1f5f9; }
+.theme-light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+/* ── Logout button ── */
+.theme-light .logout-btn {
+  background: rgba(220,38,38,0.05) !important;
+  border-color: rgba(220,38,38,0.15) !important;
+  color: #dc2626 !important;
+}
+.theme-light .logout-btn:hover { background: #dc2626 !important; color: #fff !important; }
+
+/* ── Header clock ── */
+.theme-light .header-right-clock {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+.theme-light .live-timestamp-text { color: #0284c7 !important; }
+
+/* ── General text helpers ── */
+.theme-light h1, .theme-light h2, .theme-light h3,
+.theme-light h4, .theme-light h5 { color: #0f172a; }
+.theme-light .kpi-label { color: #64748b !important; }
+.theme-light .data-lbl { color: #64748b !important; }
+.theme-light .data-val { color: #0f172a !important; }
+.theme-light .badge-string-text { color: #64748b !important; }
+.theme-light .sus-card span { color: #64748b !important; }
+.theme-light .sus-card strong { color: #0f172a !important; }
+.theme-light .sidebar-title-group h2 { color: #0f172a !important; }
+
+/* ── Section panel wrappers (inline-styled sections) ── */
+.theme-light [style*="background: rgba(15, 23, 42"],
+.theme-light [style*="background: rgba(30, 41, 59"],
+.theme-light [style*="background: #0f172a"],
+.theme-light [style*="background: #1e293b"],
+.theme-light [style*="background:#0f172a"],
+.theme-light [style*="background:#1e293b"] {
+  background: #ffffff !important;
+}
+.theme-light [style*="color: #94a3b8"],
+.theme-light [style*="color:#94a3b8"] { color: #475569 !important; }
+.theme-light [style*="color: #cbd5e1"],
+.theme-light [style*="color:#cbd5e1"] { color: #334155 !important; }
+.theme-light [style*="color: #e2e8f0"],
+.theme-light [style*="color:#e2e8f0"] { color: #1e293b !important; }
+.theme-light [style*="color: #f8fafc"],
+.theme-light [style*="color:#f8fafc"] { color: #0f172a !important; }
+.theme-light [style*="border-color: #1e293b"],
+.theme-light [style*="borderColor: #1e293b"] { border-color: #cbd5e1 !important; }
+
+/* ── Chart / Recharts overrides ── */
+.theme-light .recharts-cartesian-axis-tick text,
+.theme-light .recharts-legend-item-text,
+.theme-light .recharts-label { fill: #334155 !important; color: #334155 !important; }
+.theme-light .recharts-cartesian-grid line { stroke: #e2e8f0 !important; }
+.theme-light .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.theme-light .recharts-tooltip-item { color: #1e293b !important; }
+.theme-light .recharts-tooltip-label { color: #0f172a !important; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Type scale helpers */
+h1, h2, h3, h4, h5 { line-height: 1.25; font-weight: 700; }
+
+/* ==========================================
+   2. APP DOCK & CANVAS LAYOUT
+   ========================================== */
+.app-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.main-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ==========================================
+   3. COMMAND CENTER SIDEBAR DRAWER
+   ========================================== */
+.sidebar-panel {
+  width: 280px;
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-centered {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-logo-centered {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.sidebar-title-group h2 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+}
+
+.sidebar-title-group span {
+  font-size: 11px;
+  color: var(--accent-blue);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+/* Interactive Menu Switches */
+.nav-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  letter-spacing: 0.1px;
+  transition: all 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-main);
+}
+
+.nav-link.active {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.logout-btn {
+  margin: 16px;
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+/* ==========================================
+   4. HEADER INTERFACE BLOCK
+   ========================================== */
+.workspace-header-premium {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  /* Header scrolls with page */
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fleet-kpi-card:hover {
+  border-color: rgba(255,255,255,0.18) !important;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.6) !important;
+}
+
+.header-left-greeting h1 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.admin-welcome-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.2px;
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--bg-tertiary);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.header-right-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.02);
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.live-timestamp-text {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-blue);
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   5. MACRO KPI DASHBOARD GRID
+   ========================================== */
+.fleet-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.fleet-kpi-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kpi-icon {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.kpi-icon.blue { background: rgba(54, 162, 235, 0.1); color: var(--accent-blue); }
+.kpi-icon.purple { background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); }
+.kpi-icon.orange { background: rgba(245, 158, 11, 0.1); color: var(--accent-orange); }
+.kpi-icon.teal { background: rgba(20, 184, 166, 0.1); color: var(--accent-teal); }
+.kpi-icon.amber { background: rgba(244, 63, 94, 0.1); color: var(--accent-amber); }
+.kpi-icon.green { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+.kpi-icon.red { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); }
+
+.kpi-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+/* ==========================================
+   6. HIGH-VISIBILITY GATEWAY API STRIP
+   ========================================== */
+.live-api-hub-banner {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.7) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.api-hub-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.api-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-green);
+  animation: telemetryPulse 1.5s infinite;
+}
+
+.api-hub-title h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+}
+
+.api-metrics-flex-row {
+  display: flex;
+  gap: 24px;
+}
+
+.api-stream-node {
+  display: flex;
+  flex-direction: column;
+}
+
+.api-stream-node span {
+  font-size: 10px;
+  font-family: monospace;
+  color: var(--text-muted);
+}
+
+.api-stream-node strong {
+  font-size: 13px;
+  color: var(--accent-blue);
+}
+
+/* ==========================================
+   7. MODULAR TELEMETRY WORKSPACE LAYOUT
+   ========================================== */
+.fleet-workspace-split-layout {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+
+.driver-telemetry-sidebar-deck {
+  width: 320px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.sidebar-deck-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-deck-header h2 {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-deck-header span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.driver-interactive-card {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.driver-interactive-card:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.driver-interactive-card.selected-border {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.driver-interactive-card.selected-border::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--driver-accent, var(--accent-blue));
+}
+
+.driver-card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.driver-meta-profile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.profile-initials-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.driver-meta-profile h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.badge-string-text {
+  font-size: 10px;
+  font-family: monospace;
+  color: var(--text-muted);
+}
+
+/* Operational Flags */
+.status-pill-flag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.pill-active { background-color: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+.pill-delayed { background-color: rgba(245, 158, 11, 0.1); color: var(--accent-orange); }
+.pill-completed { background-color: rgba(56, 189, 248, 0.1); color: var(--accent-blue); }
+
+.driver-card-body-details {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.detail-data-node {
+  display: flex;
+  flex-direction: column;
+}
+
+.data-lbl {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.data-val {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   8. CORE DATA VIEWPORTS & GRID PANELS
+   ========================================== */
+.deep-telemetry-analytics-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.telemetry-row-split {
+  display: flex;
+  gap: 20px;
+}
+
+.telemetry-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  flex: 1;
+}
+
+.telemetry-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.telemetry-card-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Profile Metadata Configurations */
+.profile-sections-wrapper {
+  display: flex;
+  gap: 24px;
+}
+
+.profile-data-block {
+  flex: 1;
+}
+
+.profile-data-block h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.p-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.p-row span { color: var(--text-muted); }
+
+.hardware-sensors-footer {
+  margin-top: 16px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+.hardware-sensors-footer h5 {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.sensor-pills-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sensor-pill {
+  font-size: 10px;
+  padding: 4px 10px;
+  background-color: var(--bg-tertiary);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+/* GIS Map Wrapper */
+.map-panel-card {
+  flex: 1.3;
+}
+
+.embedded-map-frame-holder {
+  height: 250px;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+/* ==========================================
+   9. NEURAL INTELLIGENCE ENGINE (INDUSTRY 4.0)
+   ========================================== */
+.ai-advisory-premium-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.8) 100%);
+}
+
+.ai-logs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-log-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.ai-log-node p {
+  line-height: 1.4;
+}
+
+.log-green { border-left: 3px solid var(--accent-green); }
+.log-yellow { border-left: 3px solid var(--accent-orange); }
+.log-red { border-left: 3px solid var(--accent-red); }
+
+.sustainability-kpis-wrapper {
+  display: flex;
+  gap: 16px;
+}
+
+.sus-card {
+  flex: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 14px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sus-icon { width: 18px; height: 18px; }
+
+.sus-card div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sus-card span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sus-card strong {
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+/* ==========================================
+   10. SYSTEM TELEMETRY TOAST STACK
+   ========================================== */
+.live-toast-container-dock {
+  padding: 0 20px;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast-popup-card {
+  background-color: #0b1329;
+  border-radius: 6px;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toast-popup-card.border-deviation { border: 1px solid rgba(239, 68, 68, 0.3); border-left: 4px solid var(--accent-red); }
+.toast-popup-card.border-fuel { border: 1px solid rgba(245, 158, 11, 0.3); border-left: 4px solid var(--accent-orange); }
+
+.toast-left-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-message-text {
+  font-size: 12.5px;
+  color: #e2e8f0;
+}
+
+.toast-time-stamp {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.toast-close-action {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   11. TEXT COLOR STRIPS & UTILITIES
+   ========================================== */
+.text-blue { color: var(--accent-blue); }
+.text-green { color: var(--accent-green); }
+.text-orange { color: var(--accent-orange); }
+.text-red { color: var(--accent-red); }
+.text-purple { color: var(--accent-purple); }
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.font-mono { font-family: monospace; }
+
+.fallback-tab-card {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.fallback-tab-card p {
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ==========================================
+   12. TUNNEL SCROLLBAR SYSTEM
+   ========================================== */
+.sidebar-scroll-tunnel,
+.driver-scroll-tunnel {
+  overflow-y: auto;
+}
+
+.unified-full-height {
+  max-height: 485px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================
+   13. ANIMATION TRIGGERS
+   ========================================== */
+.animate-fade-in {
+  animation: viewFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes telemetryPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+.clock-icon-pulse {
+  animation: clockPulse 2s infinite ease-in-out;
+}
+
+@keyframes clockPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.kpi-lightning-card:hover {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.4), inset 0 0 15px rgba(56, 189, 248, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   RESPONSIVE KPI GRID — fluid zoom-aware sizing
+   ========================================== */
+.kpi-lightning-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: clamp(11px, 1.2vw, 14px);
+}
+
+@media (max-width: 1400px) {
+  .kpi-lightning-card { font-size: 12.5px; }
+}
+@media (max-width: 1100px) {
+  .kpi-lightning-card { font-size: 11.5px; }
+}
+@media (max-width: 900px) {
+  .kpi-lightning-card { font-size: 11px; }
+}
+
+/* Prevent main scroll from clipping sticky header */
+.main-workspace {
+  overflow-y: auto !important;
+  min-height: 0;
+  flex: 1;
+}

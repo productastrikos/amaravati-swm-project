@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Amaravati SWM API",
+    "_postman_id": "amaravati-swm-api-v1",
+    "description": "All REST endpoints for the Amaravati Solid Waste Management System backend (port 5000). Real-time GPS/weighbridge/complaint pushes happen over Socket.IO, not REST — there is no HTTP endpoint for that channel.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:5000/api", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{base}}/health",
+            "description": "Returns 200 OK with a timestamp when the server is up. Does not check the DB connection itself." }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Hub (Executive Overview aggregate)",
+          "request": { "method": "GET", "url": "{{base}}/dashboard-hub",
+            "description": "Single aggregate endpoint the frontend polls every 5s for Executive Overview. Runs 4 queries in parallel (grievances, vehicles, weighbridge last 24h, ward_performance) and returns total/open/resolved complaints, total/active/offline vehicles, daily tonnage + trip count, and ward completion stats. Any query that fails returns null fields instead of failing the whole request." }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Daily Tonnage",
+          "request": { "method": "GET", "url": "{{base}}/analytics/tonnage",
+            "description": "Returns daily waste tonnage collected across all wards." }
+        },
+        {
+          "name": "Fleet Utilization",
+          "request": { "method": "GET", "url": "{{base}}/analytics/fleet",
+            "description": "Returns active vs total fleet count and utilization percentage." }
+        },
+        {
+          "name": "Incident Resolution",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/analytics/incidents?days=7",
+              "query": [{ "key": "days", "value": "7", "description": "Lookback window in days (default 7)" }],
+              "host": ["{{base}}"], "path": ["analytics", "incidents"]
+            },
+            "description": "Returns incident counts and resolution rate for the given period."
+          }
+        },
+        {
+          "name": "Ward Deviations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/analytics/deviations?threshold_m=2000",
+              "query": [{ "key": "threshold_m", "value": "2000", "description": "GPS deviation threshold in metres" }],
+              "host": ["{{base}}"], "path": ["analytics", "deviations"]
+            },
+            "description": "Returns vehicles with GPS deviation exceeding threshold_m from their assigned route (PostGIS ST_DWithin)."
+          }
+        },
+        {
+          "name": "Missed Transfers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/analytics/missed-transfers?hours=4",
+              "query": [{ "key": "hours", "value": "4", "description": "Look back window in hours" }],
+              "host": ["{{base}}"], "path": ["analytics", "missed-transfers"]
+            },
+            "description": "Returns vehicles that missed scheduled transfer station / weighbridge check-ins."
+          }
+        },
+        {
+          "name": "Ward Report",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/analytics/wards?days=7",
+              "query": [{ "key": "days", "value": "7" }],
+              "host": ["{{base}}"], "path": ["analytics", "wards"]
+            },
+            "description": "Returns per-ward incident + route-completion + vehicle summary for the past N days. Backs the Ward Analytics tab."
+          }
+        },
+        {
+          "name": "Zone Time Series",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/analytics/wards/series?days=30&ward=",
+              "query": [
+                { "key": "days", "value": "30" },
+                { "key": "ward", "value": "", "description": "Optional ward filter, e.g. 'Ward 6'" }
+              ],
+              "host": ["{{base}}"], "path": ["analytics", "wards", "series"]
+            },
+            "description": "Returns daily incident time-series data per ward/zone."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Today's Attendance",
+          "request": { "method": "GET", "url": "{{base}}/attendance/today",
+            "description": "Returns GPS-ping-derived driver attendance (on_duty / checked_in / absent) for the current day." }
+        },
+        {
+          "name": "Attendance History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/attendance/history?days=7",
+              "query": [{ "key": "days", "value": "7" }],
+              "host": ["{{base}}"], "path": ["attendance", "history"]
+            },
+            "description": "Returns rolling N-day driver activity series."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Data — Live Feeds",
+      "item": [
+        {
+          "name": "Vehicles",
+          "request": { "method": "GET", "url": "{{base}}/data/vehicles",
+            "description": "Returns id, registration_no, status, driver_id for every vehicle. NOTE: the vehicles table itself has no GPS columns — live lat/lng is simulated in-process and pushed over Socket.IO ('vehicle:update'), and persisted separately to vehicle_route_history (see Vehicles > Vehicle Route History)." }
+        },
+        {
+          "name": "Weighbridge Stats",
+          "request": { "method": "GET", "url": "{{base}}/data/weighbridge",
+            "description": "Returns today's total net tonnage, trip count, and last crossing timestamp from weighbridge_logs." }
+        },
+        {
+          "name": "Complaints (GeoJSON)",
+          "request": { "method": "GET", "url": "{{base}}/data/complaints",
+            "description": "Returns all complaints as a GeoJSON FeatureCollection (id, title, description, status, created_at, lat/lng). Falls back to the complaints_spatial table if the primary query fails." }
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "All Vehicles (legacy)",
+          "request": { "method": "GET", "url": "{{base}}/vehicles",
+            "description": "Older/duplicate endpoint kept for backward-compat — prefer Data — Live Feeds > Vehicles." }
+        },
+        {
+          "name": "Vehicle Route History",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/vehicles/route-history?vehicleId=1&hours=24",
+              "query": [
+                { "key": "vehicleId", "value": "1", "description": "Numeric vehicles.id (NOT registration_no). Omit to get the latest point for every vehicle instead." },
+                { "key": "hours", "value": "24", "description": "Lookback window in hours, 1–8760" }
+              ],
+              "host": ["{{base}}"], "path": ["vehicles", "route-history"]
+            },
+            "description": "Returns the GPS trail (lat/lng, speed, fuel %, timestamp) recorded by the simulator into vehicle_route_history. With no vehicleId, returns the latest point per vehicle for a fleet-wide trail overlay (max 2000 rows)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weighbridge",
+      "item": [
+        {
+          "name": "Weighbridge Summary (legacy)",
+          "request": { "method": "GET", "url": "{{base}}/weighbridge/summary",
+            "description": "Older/duplicate endpoint kept for backward-compat — prefer Data — Live Feeds > Weighbridge Stats." }
+        }
+      ]
+    },
+    {
+      "name": "Complaints / Grievances",
+      "item": [
+        {
+          "name": "Spatial Complaints (GeoJSON, legacy)",
+          "request": { "method": "GET", "url": "{{base}}/complaints/spatial",
+            "description": "Reads from the complaints_spatial table specifically. Prefer Data — Live Feeds > Complaints unless you need this table directly." }
+        },
+        {
+          "name": "Create Complaint",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/complaints",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Missed collection — Ward 6\",\n  \"description\": \"Garbage not collected for 3 days\",\n  \"latitude\": 16.5127,\n  \"longitude\": 80.5152,\n  \"status\": \"Pending\"\n}"
+            },
+            "description": "Creates a new citizen complaint in the `complaints` table. Required fields: title, latitude, longitude. description and status are optional (status defaults to 'Pending'). Returns the inserted row including its new id."
+          }
+        },
+        {
+          "name": "Get Complaints by Ward",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/complaints/ward/Ward 6",
+              "host": ["{{base}}"], "path": ["complaints", "ward", "Ward 6"]
+            },
+            "description": "Drill-down: returns every complaint whose description contains 'Ward: <name>'. The ward name is matched with ILIKE, so it's a substring match, not an exact column."
+          }
+        },
+        {
+          "name": "Update Complaint Status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base}}/complaints/1/status",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}"
+            },
+            "description": "Updates a single complaint's status. Replace the `1` in the URL with a real complaint id. Allowed status values: open, pending, in_progress, resolved. Returns 404 if the id doesn't exist, 400 if status is missing/invalid."
+          }
+        },
+        {
+          "name": "Grievances (joined with scan_logs)",
+          "request": { "method": "GET", "url": "{{base}}/grievances",
+            "description": "Returns every row from the `grievances` table, left-joined with the most recent scan_logs entry for that vehicle (adds location_name + driver_id context). Separate table from `complaints` — used by the scanner-ingest workflow." }
+        }
+      ]
+    },
+    {
+      "name": "Scanner",
+      "item": [
+        {
+          "name": "Ingest Scan Event",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/scanner/ingest",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle_id\": 1,\n  \"scanner_id\": \"SCN-04\",\n  \"scanner_type\": \"RFID\",\n  \"location_name\": \"Ward 6 Transfer Point\",\n  \"driver_id\": 12\n}"
+            },
+            "description": "Inserts a row into scan_logs (e.g. RFID/QR bin or vehicle checkpoint scan) and broadcasts it over Socket.IO as a 'data-update' event with type 'scanner'. This is the only endpoint mounted directly on the Express app rather than through the /api router, but the path is identical."
+          }
+        }
+      ]
+    }
+  ]
+}
